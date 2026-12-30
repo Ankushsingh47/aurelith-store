@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checkout — Aurelith</title>
+<meta name="description" content="Complete your Aurelith order.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Checkout — Aurelith">
+<meta property="og:description" content="Complete your Aurelith order.">
+<meta name="theme-color" content="#23112E">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+<script src="js/boot.js"></script>
+</head>
+<body data-page="checkout">
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav is-solid" id="nav" data-solid>
+  <div class="nav__inner">
+    <div class="nav__left">
+      <button class="nav__item" type="button" data-open="search" aria-label="Search"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="7.5" cy="7.5" r="6"/><path d="M12 12l5 5"/></svg><span class="nav__txt">Search</span></button>
+      <a class="nav__item nav__wide" href="shop">Shop</a>
+    </div>
+    <a class="nav__logo" href="./" aria-label="Aurelith home">Aurelith</a>
+    <div class="nav__right">
+      <a class="nav__item nav__wide" href="wishlist">Saved (<span class="wish-count">0</span>)</a>
+      <a class="nav__item" href="cart" data-open="bag">Bag (<span class="bag-count">0</span>)</a>
+      <button class="nav__item" type="button" data-open="menu" aria-controls="menu" aria-expanded="false"><span class="burger"><i></i><i></i></span><span class="nav__txt">Menu</span></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<section class="wrap page-head page-head--sm"><span class="label muted">Secure checkout</span><h1 class="display">Checkout</h1></section>
+  <section class="wrap checkout" id="checkoutPage">
+    <form class="form" id="checkoutForm" novalidate>
+      <p class="notice" id="payNotice" hidden></p>
+      <fieldset><legend><span>01</span>Contact</legend>
+        <div class="fields"><div class="field full"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required><span class="field__err" id="e-email"></span></div><div class="field full"><label for="f-phone">Phone <span class="muted">(optional)</span></label><input id="f-phone" name="phone" type="tel" autocomplete="tel"><span class="field__err" id="e-phone"></span></div></div></fieldset>
+      <fieldset><legend><span>02</span>Shipping address</legend>
+        <div class="fields">
+          <div class="field "><label for="f-firstName">First name</label><input id="f-firstName" name="firstName" type="text" autocomplete="given-name" required><span class="field__err" id="e-firstName"></span></div><div class="field "><label for="f-lastName">Last name</label><input id="f-lastName" name="lastName" type="text" autocomplete="family-name" required><span class="field__err" id="e-lastName"></span></div>
+          <div class="field full"><label for="f-address1">Address</label><input id="f-address1" name="address1" type="text" autocomplete="address-line1" required><span class="field__err" id="e-address1"></span></div><div class="field full"><label for="f-address2">Apartment, suite, etc. <span class="muted">(optional)</span></label><input id="f-address2" name="address2" type="text" autocomplete="address-line2"><span class="field__err" id="e-address2"></span></div>
+          <div class="field "><label for="f-city">City</label><input id="f-city" name="city" type="text" autocomplete="address-level2" required><span class="field__err" id="e-city"></span></div><div class="field "><label for="f-region">State / region <span class="muted">(optional)</span></label><input id="f-region" name="region" type="text" autocomplete="address-level1"><span class="field__err" id="e-region"></span></div>
+          <div class="field "><label for="f-postal">Postal code</label><input id="f-postal" name="postal" type="text" autocomplete="postal-code" required><span class="field__err" id="e-postal"></span></div>
+          <div class="field"><label for="f-country">Country</label><select id="f-country" name="country" autocomplete="country" required><option value="US">United States</option><option value="CA">Canada</option><option value="GB">United Kingdom</option><option value="IE">Ireland</option><option value="FR">France</option><option value="DE">Germany</option><option value="NL">Netherlands</option><option value="ES">Spain</option><option value="PT">Portugal</option><option value="IT">Italy</option><option value="SE">Sweden</option><option value="DK">Denmark</option><option value="AU">Australia</option><option value="NZ">New Zealand</option><option value="JP">Japan</option><option value="SG">Singapore</option><option value="IN">India</option><option value="AE">United Arab Emirates</option></select><span class="field__err"></span></div>
+        </div></fieldset>
+      <fieldset><legend><span>03</span>Delivery</legend><div class="radios"><label class="radio"><input type="radio" name="shipping" value="standard" checked><span><b>Insured standard</b><small>4–7 business days</small></span><em data-ship-price="standard">$15</em></label><label class="radio"><input type="radio" name="shipping" value="express"><span><b>Insured express</b><small>1–3 business days</small></span><em data-ship-price="express">$35</em></label></div>
+        <p class="hint">Standard shipping is free on orders over $150. Every parcel is insured and needs a signature.</p></fieldset>
+      <fieldset><legend><span>04</span>Payment</legend><p class="hint" id="payText">You’ll pay on a secure Stripe page after you place your order.</p>
+        <div class="field full"><label for="f-notes">Order notes <span class="muted">(optional)</span></label><textarea id="f-notes" name="notes" rows="3" maxlength="500"></textarea></div>
+        <label class="check"><input type="checkbox" name="terms" id="f-terms" required><span>I agree to the <a href="terms" target="_blank">terms of sale</a> and the <a href="privacy" target="_blank">privacy policy</a>.</span></label>
+        <span class="field__err" id="e-terms"></span>
+        <input type="text" name="company" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      </fieldset>
+      <p class="form-error" id="formError" role="alert"></p>
+      <button class="btn btn--ember place" type="submit" id="placeBtn"><span id="placeLabel">Place order</span></button>
+    </form>
+
+    <aside class="summary summary--light" id="coSummary">
+      <h2 class="display">Your order</h2>
+      <div class="co-items" id="coItems"></div>
+      <form class="promo" id="promoForm" novalidate>
+        <label class="sr-only" for="promoInput">Discount code</label>
+        <input id="promoInput" name="promo" placeholder="Discount code" autocomplete="off">
+        <button class="btn btn--outline" type="submit">Apply</button>
+      </form>
+      <p class="promo-msg" id="promoMsg" role="status"></p>
+      <div class="totals">
+        <div class="row"><span>Subtotal</span><span id="tSub">—</span></div>
+        <div class="row" id="tDiscRow" hidden><span>Discount <small id="tDiscCode"></small></span><span id="tDisc">—</span></div>
+        <div class="row"><span>Shipping</span><span id="tShip">—</span></div>
+        <div class="row row--total"><span>Total</span><b id="tTotal">—</b></div>
+        <small class="muted">Prices in USD. Any import duties are collected by the carrier on delivery.</small>
+      </div>
+    </aside>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__news">
+      <div><h2 class="display">Letters from<br>the mines</h2><p>New specimens, a week before they reach the shop. Once a month, no more.</p></div>
+      <form class="newsletter" data-newsletter novalidate>
+        <label class="sr-only" for="nl-email">Email address</label>
+        <input id="nl-email" type="email" name="email" placeholder="Your email" autocomplete="email" required>
+        <input type="text" name="company" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="btn btn--ember" type="submit">Subscribe</button>
+        <p class="form-msg" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+    <div class="footer__top">
+      <div><div class="footer__brand">Aurelith</div><p>Museum-grade crystals,<br>traced to the mine.</p></div>
+      <div><h4>Shop</h4><ul><li><a href="shop">All stones</a></li><li><a href="shop?category=clusters">Clusters</a></li><li><a href="shop?category=points">Points</a></li><li><a href="shop?category=geodes">Geodes</a></li><li><a href="shop?category=raw">Raw</a></li></ul></div>
+      <div><h4>Studio</h4><ul><li><a href="about">Our story</a></li><li><a href="about#mines">The mines</a></li><li><a href="journal">Journal</a></li><li><a href="contact">Contact</a></li></ul></div>
+      <div><h4>Help</h4><ul><li><a href="faq#shipping">Shipping</a></li><li><a href="faq#returns">Returns</a></li><li><a href="faq#care">Care guide</a></li><li><a href="faq">FAQ</a></li></ul></div>
+      <div class="socials"><a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram">IG</a><a href="https://www.pinterest.com/" target="_blank" rel="noopener" aria-label="Pinterest">PI</a><a href="https://www.youtube.com/" target="_blank" rel="noopener" aria-label="YouTube">YT</a></div>
+    </div>
+    <div class="footer__legal label"><span>© <span data-year>2026</span> Aurelith Studio</span><span><a href="privacy">Privacy</a> · <a href="terms">Terms</a> · <a href="privacy#cookies">Cookies</a></span></div>
+    <div class="footer__word" id="footword" aria-hidden="true">Aurelith</div>
+  </div>
+</footer>
+
+<div class="menu" id="menu" aria-hidden="true" role="dialog" aria-label="Menu">
+  <div class="nav__inner menu__bar">
+    <span></span><a class="nav__logo" href="./">Aurelith</a>
+    <div class="nav__right"><button class="nav__item menu__close" type="button" data-close>✕&nbsp; Close</button></div>
+  </div>
+  <div class="wrap menu__grid">
+    <nav class="menu__links" aria-label="Main"><a href="shop"><small>01</small>Shop</a><a href="about"><small>02</small>Our story</a><a href="journal"><small>03</small>Journal</a><a href="wishlist"><small>04</small>Saved</a><a href="contact"><small>05</small>Contact</a></nav>
+    <div class="menu__photo"><figure><img src="images/pink-macro.jpg" srcset="images/sm/pink-macro.jpg 720w, images/pink-macro.jpg 1600w" sizes="476px" alt="" loading="lazy" decoding="async"></figure>
+      <a class="tag" href="products/pink-quartz-cluster"><div><strong>N°041 Pink quartz</strong><span>Minas Gerais, Brazil</span><span>Now in the shop</span></div></a></div>
+  </div>
+  <div class="wrap menu__foot label"><a href="mailto:hello@aurelith.studio">hello@aurelith.studio</a><span><a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.pinterest.com/" target="_blank" rel="noopener">Pinterest</a> · <a href="https://www.youtube.com/" target="_blank" rel="noopener">YouTube</a></span></div>
+</div>
+
+<div class="search" id="search" aria-hidden="true" role="dialog" aria-label="Search">
+  <div class="wrap">
+    <form class="search__form" action="shop" role="search">
+      <label class="sr-only" for="searchInput">Search the shop</label>
+      <input id="searchInput" name="q" type="search" placeholder="Search stones, origins…" autocomplete="off">
+      <button class="link" type="button" data-close>Close</button>
+    </form>
+    <div class="search__results" id="searchResults" aria-live="polite"></div>
+  </div>
+</div>
+
+<div class="scrim" data-close></div>
+<aside class="drawer" id="bag" aria-hidden="true" role="dialog" aria-label="Your bag">
+  <div class="drawer__head"><h2 class="display">Your bag</h2><span class="label muted"><span class="bag-count">0</span> items</span><button class="link" type="button" data-close>Close</button></div>
+  <div class="drawer__items" id="bagItems"></div>
+  <div class="progress label accent" id="bagProgress"><span></span><i></i></div>
+  <div class="drawer__foot"><div class="row"><span class="label" style="opacity:.7">Subtotal</span><b id="bagSubtotal">$0</b></div>
+    <a class="btn btn--ember" href="checkout" id="bagCheckout">Checkout</a><a class="drawer__cart" href="cart">View full bag</a></div>
+</aside>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/catalog.js" defer></script>
+<script src="js/main.js" defer></script>
+<script src="js/store.js" defer></script>
+</body>
+</html>

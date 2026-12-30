@@ -1,0 +1,11 @@
+{
+  "name": "aurelith-store",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Aurelith crystal store: static pages + Vercel serverless functions. No dependencies.",
+  "scripts": {
+    "dev": "node dev-server.mjs",
+    "pages": "python _src/build.py"
+  }
+}
